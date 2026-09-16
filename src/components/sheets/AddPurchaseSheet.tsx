@@ -22,6 +22,7 @@ import {
 import { MenuSelect } from "../ui/MenuSelect";
 import { BottomSheet } from "./BottomSheet";
 import { ConfirmSheet, deleteItemMessage } from "./ConfirmSheet";
+import { MerchantNameField } from "./MerchantNameField";
 import { SheetFieldRow, SheetNativeInput } from "./SheetFieldRow";
 
 export type PurchaseItemFormRow = {
@@ -386,14 +387,15 @@ export function AddPurchaseSheet({
         </div>
 
         <div className="mt-6 rounded-[20px] bg-white px-4 py-2 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
-          <SheetFieldRow icon={<ShoppingBasket className="h-4 w-4" />} label="List Name">
-            <SheetNativeInput
-              type="text"
-              value={name}
-              onChange={setName}
-              placeholder="e.g. Weekly groceries"
-            />
-          </SheetFieldRow>
+          <MerchantNameField
+            userId={userId}
+            value={name}
+            onChange={setName}
+            enabled={open}
+            label="List Name"
+            placeholder="e.g. Weekly groceries"
+            icon={<ShoppingBasket className="h-4 w-4" />}
+          />
 
           <SheetFieldRow icon={<Calendar className="h-4 w-4" />} label="Purchase Date">
             <SheetNativeInput type="date" value={purchasedAt} onChange={setPurchasedAt} />

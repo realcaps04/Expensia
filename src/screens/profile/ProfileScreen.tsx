@@ -8,6 +8,7 @@ import {
   Settings,
   Shield,
   SlidersHorizontal,
+  Store,
   User,
 } from "lucide-react";
 import { useState } from "react";
@@ -139,8 +140,16 @@ export function ProfileScreen() {
           <ProfileMenuRow icon={Bell} label="Notification Settings" to="/home/profile/preferences" />
         </ProfileMenuSection>
 
+        <ProfileMenuSection title="Lists">
+          <ProfileMenuRow
+            icon={Store}
+            label="Saved Names"
+            to="/home/profile/merchants"
+          />
+        </ProfileMenuSection>
+
         <ProfileMenuSection title="Support">
-          <ProfileMenuRow icon={HelpCircle} label="Help Center" onClick={() => window.alert("Help center coming soon.")} />
+          <ProfileMenuRow icon={HelpCircle} label="Help Center" to="/home/profile/help" />
           <ProfileMenuDivider />
           <ProfileMenuRow icon={Headphones} label="Contact Us" onClick={() => setContactOpen(true)} />
         </ProfileMenuSection>

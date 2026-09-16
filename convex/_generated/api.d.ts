@@ -12,6 +12,7 @@ import type * as credits from "../credits.js";
 import type * as events from "../events.js";
 import type * as finance from "../finance.js";
 import type * as lib_helpers from "../lib/helpers.js";
+import type * as merchants from "../merchants.js";
 import type * as passwordReset from "../passwordReset.js";
 import type * as purchases from "../purchases.js";
 import type * as transactions from "../transactions.js";
@@ -29,6 +30,7 @@ declare const fullApi: ApiFromModules<{
   events: typeof events;
   finance: typeof finance;
   "lib/helpers": typeof lib_helpers;
+  merchants: typeof merchants;
   passwordReset: typeof passwordReset;
   purchases: typeof purchases;
   transactions: typeof transactions;

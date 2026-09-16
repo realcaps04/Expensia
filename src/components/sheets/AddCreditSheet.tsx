@@ -10,6 +10,7 @@ import { DatePicker } from "../ui/DatePicker";
 import { MenuSelect } from "../ui/MenuSelect";
 import { BottomSheet } from "./BottomSheet";
 import { ConfirmSheet, deleteItemMessage } from "./ConfirmSheet";
+import { MerchantNameField } from "./MerchantNameField";
 
 type AddCreditSheetProps = {
   open: boolean;
@@ -291,21 +292,27 @@ export function AddCreditSheet({ open, onClose, userId, editCredit = null, defau
 
         <div className="space-y-4 rounded-[20px] bg-white p-4 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
           <Field label={mode === "loan" ? "Loan Provider Name" : "Card Name"}>
-            <input
+            <MerchantNameField
+              variant="input"
+              userId={userId}
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={setName}
+              enabled={open}
+              label={mode === "loan" ? "Loan Provider Name" : "Card Name"}
               placeholder={mode === "loan" ? "HDFC Bank" : "Platinum Card"}
-              className={inputClass}
             />
           </Field>
 
           {mode === "credit_card" ? (
             <Field label="Lender / Bank">
-              <input
+              <MerchantNameField
+                variant="input"
+                userId={userId}
                 value={issuer}
-                onChange={(e) => setIssuer(e.target.value)}
+                onChange={setIssuer}
+                enabled={open}
+                label="Lender / Bank"
                 placeholder="Select lender"
-                className={inputClass}
               />
             </Field>
           ) : null}

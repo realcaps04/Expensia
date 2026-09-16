@@ -49,6 +49,16 @@ export default defineSchema({
     .index("by_user", ["userId"])
     .index("by_user_and_archived", ["userId", "isArchived"]),
 
+  merchants: defineTable({
+    userId: v.id("users"),
+    name: v.string(),
+    isArchived: v.boolean(),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_user_and_archived", ["userId", "isArchived"]),
+
   purchaseLists: defineTable({
     userId: v.id("users"),
     name: v.string(),

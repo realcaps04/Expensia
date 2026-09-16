@@ -32,6 +32,7 @@ import type { TransactionRowData } from "../../lib/transaction-types";
 import { BottomSheet } from "./BottomSheet";
 import { ConfirmSheet, deleteItemMessage } from "./ConfirmSheet";
 import { EventPickerField, parseEventId } from "./EventPickerField";
+import { MerchantNameField } from "./MerchantNameField";
 import { SheetFieldRow, SheetNativeInput, SheetSelect } from "./SheetFieldRow";
 
 type AddTransactionSheetProps = {
@@ -341,7 +342,13 @@ export function AddTransactionSheet({
           />
         </SheetFieldRow>
 
-        <SheetFieldRow
+        <MerchantNameField
+          userId={userId}
+          value={title}
+          onChange={setTitle}
+          enabled={open}
+          label={cfg.sourceLabel}
+          placeholder={cfg.sourcePlaceholder}
           icon={
             variant === "income" ? (
               <User className="h-4 w-4" />
@@ -349,15 +356,7 @@ export function AddTransactionSheet({
               <Store className="h-4 w-4" />
             )
           }
-          label={cfg.sourceLabel}
-        >
-          <SheetNativeInput
-            type="text"
-            value={title}
-            onChange={setTitle}
-            placeholder={cfg.sourcePlaceholder}
-          />
-        </SheetFieldRow>
+        />
 
         <SheetFieldRow icon={<NotebookPen className="h-4 w-4" />} label="Note (Optional)">
           <SheetNativeInput
