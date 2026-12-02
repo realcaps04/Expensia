@@ -8,7 +8,9 @@ export type WorkJobCardData = {
   startDate: number;
   endDate?: number;
   autoCharge: boolean;
+  isCompleted?: boolean;
   workerCount: number;
+  typeCount: number;
   chargedDays: number;
   totalAmount: number;
   dailyPayroll: number;
@@ -56,7 +58,8 @@ export function WorkJobCard({ job, onOpen }: WorkJobCardProps) {
           <div className="mt-3 flex flex-wrap items-center gap-2 text-[0.75rem] font-medium text-ink-muted">
             <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2.5 py-1">
               <Users className="h-3.5 w-3.5" strokeWidth={2} />
-              {job.workerCount} {job.workerCount === 1 ? "worker" : "workers"}
+              {job.workerCount} workers · {job.typeCount}{" "}
+              {job.typeCount === 1 ? "type" : "types"}
             </span>
             <span className="rounded-full bg-slate-50 px-2.5 py-1">
               {job.chargedDays} {job.chargedDays === 1 ? "day" : "days"} charged
@@ -66,6 +69,11 @@ export function WorkJobCard({ job, onOpen }: WorkJobCardProps) {
             </span>
             {job.autoCharge ? (
               <span className="rounded-full bg-slate-800/90 px-2.5 py-1 text-white">Auto</span>
+            ) : null}
+            {job.isCompleted ? (
+              <span className="rounded-full bg-teal-brand/15 px-2.5 py-1 text-teal-deep">
+                Complete
+              </span>
             ) : null}
           </div>
         </div>

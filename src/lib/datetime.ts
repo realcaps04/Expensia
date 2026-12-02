@@ -5,6 +5,15 @@ export function toDateInputValue(date = new Date()) {
   return `${y}-${m}-${d}`;
 }
 
+/** Read a UTC-noon (or UTC-day) timestamp back into YYYY-MM-DD for date inputs. */
+export function toUtcDateInputValue(ms: number) {
+  const date = new Date(ms);
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(date.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 export function toTimeInputValue(date = new Date()) {
   const h = String(date.getHours()).padStart(2, "0");
   const m = String(date.getMinutes()).padStart(2, "0");
@@ -38,6 +47,13 @@ export function combineDateAndTime(dateInput: string, timeInput: string) {
 export function parseDateInputToMs(dateInput: string) {
   const [y, m, d] = dateInput.split("-").map(Number);
   return new Date(y, m - 1, d).getTime();
+}
+
+/** Calendar day as UTC noon — stable across client/server timezones for job dates. */
+export function parseDateInputToUtcNoonMs(dateInput: string) {
+  const [y, m, d] = dateInput.split("-").map(Number);
+  if (!y || !m || !d) throw new Error("Invalid date.");
+  return Date.UTC(y, m - 1, d, 12, 0, 0, 0);
 }
 
 export function dateKeyFromMs(ms: number) {

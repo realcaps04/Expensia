@@ -14,7 +14,7 @@ export function WorkEmptyFooter({ onCreate, variant }: WorkEmptyFooterProps) {
         </div>
         <p className="font-display text-[1.0625rem] font-semibold text-ink">No work jobs yet</p>
         <p className="mt-1 text-[0.8125rem] leading-relaxed text-ink-secondary">
-          Add a job with a start date and workers. Auto charge records each day&apos;s pay in Convex.
+          Add a job with worker types (count × rate each). Auto charge records each day in Convex.
         </p>
         <button
           type="button"

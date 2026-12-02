@@ -15,7 +15,7 @@ export const HELP_FAQS: HelpFaq[] = [
     id: "add-work",
     question: "How do I record daily work expenses?",
     answer:
-      "Tap + and choose Add Work, or open Work from Home. Set a start date, add workers with daily rates, and turn on Auto Charge. Expensia saves each worker's pay as a Work expense for every day from the start date through today (or the end date), and stores it in Convex.",
+      "Tap + and choose Add Work, or open Work from Home. Set a start date, then add worker types (like Mason or Helper) with count × daily rate for each. Turn on Auto Charge to create daily expenses, and open a work job to mark each day as Worked or Off.",
   },
   {
     id: "activity",

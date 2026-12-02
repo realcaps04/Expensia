@@ -92,9 +92,13 @@ export default defineSchema({
     startDate: v.number(),
     endDate: v.optional(v.number()),
     autoCharge: v.boolean(),
+    /** Optional daily taxi / travel amount included in each charged day. */
+    dailyTaxiCharge: v.optional(v.number()),
     paymentMethod,
     note: v.optional(v.string()),
     eventId: v.optional(v.id("events")),
+    isCompleted: v.optional(v.boolean()),
+    completedAt: v.optional(v.number()),
     isArchived: v.boolean(),
     createdAt: v.number(),
     updatedAt: v.number(),
@@ -102,10 +106,11 @@ export default defineSchema({
     .index("by_user", ["userId"])
     .index("by_user_and_archived", ["userId", "isArchived"]),
 
-  workWorkers: defineTable({
+  workWorkerTypes: defineTable({
     userId: v.id("users"),
     jobId: v.id("workJobs"),
-    name: v.string(),
+    label: v.string(),
+    workerCount: v.number(),
     dailyRate: v.number(),
     createdAt: v.number(),
     updatedAt: v.number(),
@@ -117,16 +122,18 @@ export default defineSchema({
   workDayCharges: defineTable({
     userId: v.id("users"),
     jobId: v.id("workJobs"),
-    workerId: v.id("workWorkers"),
     dateKey: v.string(),
+    status: v.union(v.literal("charged"), v.literal("skipped")),
+    workerCount: v.number(),
     amount: v.number(),
-    transactionId: v.id("transactions"),
+    breakdown: v.optional(v.string()),
+    transactionId: v.optional(v.id("transactions")),
     createdAt: v.number(),
+    updatedAt: v.number(),
   })
     .index("by_user", ["userId"])
     .index("by_job", ["jobId"])
-    .index("by_worker", ["workerId"])
-    .index("by_job_worker_date", ["jobId", "workerId", "dateKey"])
+    .index("by_job_and_date", ["jobId", "dateKey"])
     .index("by_transaction", ["transactionId"]),
 
   budgets: defineTable({

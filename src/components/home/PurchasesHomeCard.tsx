@@ -26,9 +26,9 @@ export function PurchasesHomeCard({ userId }: PurchasesHomeCardProps) {
         <ShoppingBasket className="h-5 w-5" strokeWidth={2} />
       </span>
 
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 overflow-hidden">
         <p className="font-display text-[0.9375rem] font-semibold text-ink">Purchases</p>
-        <p className="mt-0.5 text-[0.75rem] text-ink-secondary">
+        <p className="mt-0.5 truncate text-[0.75rem] leading-snug text-ink-secondary">
           {isLoading
             ? "Loading your lists…"
             : listCount === 0

@@ -61,10 +61,16 @@ export function ManageWorksHomeCard({ userId }: ManageWorksHomeCardProps) {
       startDate: detailJob.startDate,
       endDate: detailJob.endDate,
       autoCharge: detailJob.autoCharge,
+      dailyTaxiCharge: detailJob.dailyTaxiCharge,
       paymentMethod: detailJob.paymentMethod,
       note: detailJob.note,
       eventId: detailJob.eventId,
-      workers: detailJob.workers,
+      isCompleted: detailJob.isCompleted === true,
+      workerTypes: detailJob.workerTypes.map((type) => ({
+        label: type.label,
+        workerCount: type.workerCount,
+        dailyRate: type.dailyRate,
+      })),
     });
     setDetailJobId(null);
     setEditSheetOpen(true);
@@ -77,10 +83,15 @@ export function ManageWorksHomeCard({ userId }: ManageWorksHomeCardProps) {
         startDate: detailJob.startDate,
         endDate: detailJob.endDate,
         autoCharge: detailJob.autoCharge,
+        dailyTaxiCharge: detailJob.dailyTaxiCharge,
+        isCompleted: detailJob.isCompleted === true,
         note: detailJob.note,
-        workers: detailJob.workers,
+        workerCount: detailJob.workerCount,
+        dailyPayroll: detailJob.dailyPayroll,
+        workerTypes: detailJob.workerTypes,
         totalAmount: detailJob.totalAmount,
         chargedDays: detailJob.chargedDays,
+        skippedDays: detailJob.skippedDays,
         dailyCharges: detailJob.dailyCharges,
       }
     : null;
@@ -162,13 +173,19 @@ export function ManageWorksHomeCard({ userId }: ManageWorksHomeCardProps) {
                       <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[0.6875rem] font-medium text-ink-muted">
                         <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-0.5">
                           <Users className="h-3 w-3" strokeWidth={2} />
-                          {job.workerCount}
+                          {job.workerCount} · {job.typeCount}{" "}
+                          {job.typeCount === 1 ? "type" : "types"}
                         </span>
                         <span className="rounded-full bg-slate-50 px-2 py-0.5">
                           {job.chargedDays}d charged
                         </span>
                         {job.autoCharge ? (
                           <span className="rounded-full bg-slate-800 px-2 py-0.5 text-white">Auto</span>
+                        ) : null}
+                        {job.isCompleted ? (
+                          <span className="rounded-full bg-teal-brand/15 px-2 py-0.5 text-teal-deep">
+                            Complete
+                          </span>
                         ) : null}
                       </div>
                     </div>
@@ -206,6 +223,7 @@ export function ManageWorksHomeCard({ userId }: ManageWorksHomeCardProps) {
         open={detailJobId !== null}
         onClose={() => setDetailJobId(null)}
         job={detailData}
+        userId={userId}
         onEdit={openEditFromDetail}
       />
     </>

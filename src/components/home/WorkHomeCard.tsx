@@ -26,6 +26,14 @@ export function WorkHomeCard({ userId }: WorkHomeCardProps) {
     });
   }, [userId, syncDailyCharges]);
 
+  const subtitle = isLoading
+    ? "Loading work jobs…"
+    : jobCount === 0
+      ? "Jobs, workers & daily pay"
+      : `${jobCount} ${jobCount === 1 ? "job" : "jobs"} · ${workerCount} ${
+          workerCount === 1 ? "worker" : "workers"
+        } · ${formatCurrency(totalAmount)}`;
+
   return (
     <Link
       to="/home/work"
@@ -35,16 +43,10 @@ export function WorkHomeCard({ userId }: WorkHomeCardProps) {
         <HardHat className="h-5 w-5" strokeWidth={2} />
       </span>
 
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 overflow-hidden">
         <p className="font-display text-[0.9375rem] font-semibold text-ink">Work</p>
-        <p className="mt-0.5 text-[0.75rem] text-ink-secondary">
-          {isLoading
-            ? "Loading work jobs…"
-            : jobCount === 0
-              ? "Track workers and auto daily charges"
-              : `${jobCount} ${jobCount === 1 ? "job" : "jobs"} · ${workerCount} ${
-                  workerCount === 1 ? "worker" : "workers"
-                } · ${formatCurrency(totalAmount)}`}
+        <p className="mt-0.5 truncate text-[0.75rem] leading-snug text-ink-secondary">
+          {subtitle}
         </p>
       </div>
 

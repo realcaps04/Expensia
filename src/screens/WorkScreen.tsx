@@ -21,7 +21,6 @@ type SortMode = "recent" | "name";
 type WorkJobRow = WorkJobCardData & {
   paymentMethod: string;
   eventId?: string;
-  workers: Array<{ name: string; dailyRate: number }>;
 };
 
 export function WorkScreen() {
@@ -65,8 +64,7 @@ export function WorkScreen() {
       ? rows.filter(
           (job) =>
             job.name.toLowerCase().includes(query) ||
-            job.note?.toLowerCase().includes(query) ||
-            job.workers.some((worker) => worker.name.toLowerCase().includes(query)),
+            job.note?.toLowerCase().includes(query),
         )
       : rows;
 
@@ -94,10 +92,16 @@ export function WorkScreen() {
       startDate: detailJob.startDate,
       endDate: detailJob.endDate,
       autoCharge: detailJob.autoCharge,
+      dailyTaxiCharge: detailJob.dailyTaxiCharge,
       paymentMethod: detailJob.paymentMethod,
       note: detailJob.note,
       eventId: detailJob.eventId,
-      workers: detailJob.workers,
+      isCompleted: detailJob.isCompleted === true,
+      workerTypes: detailJob.workerTypes.map((type) => ({
+        label: type.label,
+        workerCount: type.workerCount,
+        dailyRate: type.dailyRate,
+      })),
     });
     setDetailJobId(null);
     setEditSheetOpen(true);
@@ -110,10 +114,15 @@ export function WorkScreen() {
         startDate: detailJob.startDate,
         endDate: detailJob.endDate,
         autoCharge: detailJob.autoCharge,
+        dailyTaxiCharge: detailJob.dailyTaxiCharge,
+        isCompleted: detailJob.isCompleted === true,
         note: detailJob.note,
-        workers: detailJob.workers,
+        workerCount: detailJob.workerCount,
+        dailyPayroll: detailJob.dailyPayroll,
+        workerTypes: detailJob.workerTypes,
         totalAmount: detailJob.totalAmount,
         chargedDays: detailJob.chargedDays,
+        skippedDays: detailJob.skippedDays,
         dailyCharges: detailJob.dailyCharges,
       }
     : null;
@@ -127,7 +136,7 @@ export function WorkScreen() {
               Work
             </h1>
             <p className="mt-1 text-[0.8125rem] text-ink-secondary">
-              Start date, workers, and auto daily charges
+              Worker types with count × rate, and auto daily charges
             </p>
           </div>
           <button
@@ -217,6 +226,7 @@ export function WorkScreen() {
         open={detailJobId !== null}
         onClose={() => setDetailJobId(null)}
         job={detailData}
+        userId={userId}
         onEdit={openEditFromDetail}
       />
     </div>
