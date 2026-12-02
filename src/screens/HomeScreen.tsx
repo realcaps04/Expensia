@@ -5,6 +5,7 @@ import { BalanceCard } from "../components/home/BalanceCard";
 import { QuickActions } from "../components/home/QuickActions";
 import { PurchasesHomeCard } from "../components/home/PurchasesHomeCard";
 import { WorkHomeCard } from "../components/home/WorkHomeCard";
+import { ManageWorksHomeCard } from "../components/home/ManageWorksHomeCard";
 import { TodayOverview } from "../components/home/TodayOverview";
 import { RecentTransactions } from "../components/home/RecentTransactions";
 import type { TransactionRowData } from "../lib/transaction-types";
@@ -69,6 +70,7 @@ export function HomeScreen() {
             <PurchasesHomeCard userId={userId} />
             <TodayOverview summary={summary} />
             <RecentTransactions transactions={rows} onEditTransaction={openEditTransaction} />
+            <ManageWorksHomeCard userId={userId} />
           </>
         )}
       </motion.div>
