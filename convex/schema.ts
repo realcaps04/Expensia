@@ -86,6 +86,49 @@ export default defineSchema({
     .index("by_list", ["listId"])
     .index("by_user_and_list", ["userId", "listId"]),
 
+  workJobs: defineTable({
+    userId: v.id("users"),
+    name: v.string(),
+    startDate: v.number(),
+    endDate: v.optional(v.number()),
+    autoCharge: v.boolean(),
+    paymentMethod,
+    note: v.optional(v.string()),
+    eventId: v.optional(v.id("events")),
+    isArchived: v.boolean(),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_user_and_archived", ["userId", "isArchived"]),
+
+  workWorkers: defineTable({
+    userId: v.id("users"),
+    jobId: v.id("workJobs"),
+    name: v.string(),
+    dailyRate: v.number(),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_job", ["jobId"])
+    .index("by_user_and_job", ["userId", "jobId"]),
+
+  workDayCharges: defineTable({
+    userId: v.id("users"),
+    jobId: v.id("workJobs"),
+    workerId: v.id("workWorkers"),
+    dateKey: v.string(),
+    amount: v.number(),
+    transactionId: v.id("transactions"),
+    createdAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_job", ["jobId"])
+    .index("by_worker", ["workerId"])
+    .index("by_job_worker_date", ["jobId", "workerId", "dateKey"])
+    .index("by_transaction", ["transactionId"]),
+
   budgets: defineTable({
     userId: v.id("users"),
     monthKey: v.string(),

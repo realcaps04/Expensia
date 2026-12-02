@@ -51,6 +51,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   bills: "Bills",
   entertainment: "Entertainment",
   health: "Health",
+  work: "Work",
   salary: "Salary",
   freelance: "Freelance",
   other: "Other",
@@ -69,6 +70,7 @@ export type TransactionIcon =
   | "bills"
   | "entertainment"
   | "health"
+  | "work"
   | "other_income"
   | "other";
 
@@ -89,6 +91,8 @@ export function categoryIcon(
       return "entertainment";
     case "health":
       return "health";
+    case "work":
+      return "work";
     case "salary":
       return "salary";
     case "freelance":

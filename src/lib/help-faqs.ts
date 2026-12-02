@@ -12,6 +12,12 @@ export const HELP_FAQS: HelpFaq[] = [
       "Tap the + button in the bottom navigation, then choose Expense or Income. Enter the amount, category, payment method, and merchant or source. You can also attach an optional note or event before saving.",
   },
   {
+    id: "add-work",
+    question: "How do I record daily work expenses?",
+    answer:
+      "Tap + and choose Add Work, or open Work from Home. Set a start date, add workers with daily rates, and turn on Auto Charge. Expensia saves each worker's pay as a Work expense for every day from the start date through today (or the end date), and stores it in Convex.",
+  },
+  {
     id: "activity",
     question: "Where can I see all my transactions?",
     answer:

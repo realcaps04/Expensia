@@ -16,6 +16,7 @@ import {
   InsightsScreen,
   ProfileRoutes,
   PurchasesScreen,
+  WorkScreen,
 } from "./screens/AppScreens";
 import { getInitialRoute } from "./lib/onboarding";
 
@@ -76,6 +77,7 @@ export default function App() {
           <Route index element={<HomeScreen />} />
           <Route path="activity" element={<ActivityScreen />} />
           <Route path="events" element={<EventsScreen />} />
+          <Route path="work" element={<WorkScreen />} />
           <Route path="purchases" element={<PurchasesScreen />} />
           <Route path="insights" element={<InsightsScreen />} />
           <Route path="profile/*" element={<ProfileRoutes />} />

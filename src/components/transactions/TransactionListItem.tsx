@@ -4,6 +4,7 @@ import {
   Car,
   CircleEllipsis,
   Clapperboard,
+  HardHat,
   HeartPulse,
   Pencil,
   Receipt,
@@ -30,6 +31,7 @@ const ICONS: Record<TransactionIcon, { Icon: LucideIcon; bg: string; color: stri
   bills: { Icon: Receipt, bg: ICON_BG, color: "text-amber-600" },
   entertainment: { Icon: Clapperboard, bg: ICON_BG, color: "text-purple-500" },
   health: { Icon: HeartPulse, bg: ICON_BG, color: "text-pink-500" },
+  work: { Icon: HardHat, bg: ICON_BG, color: "text-slate-600" },
   other: { Icon: CircleEllipsis, bg: ICON_BG, color: "text-[#C4A574]" },
 };
 

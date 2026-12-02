@@ -11,6 +11,7 @@ export { ActivityScreen } from "./ActivityScreen";
 export { EventsScreen } from "./EventsScreen";
 export { InsightsScreen } from "./InsightsScreen";
 export { PurchasesScreen } from "./PurchasesScreen";
+export { WorkScreen } from "./WorkScreen";
 export { ProfileScreen };
 
 export function ProfileRoutes() {

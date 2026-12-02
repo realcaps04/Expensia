@@ -5,6 +5,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   bills: "#F59E0B",
   entertainment: "#A855F7",
   health: "#EC4899",
+  work: "#475569",
   salary: "#0D9488",
   freelance: "#3B82F6",
   other: "#C4A574",

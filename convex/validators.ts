@@ -11,6 +11,7 @@ export const category = v.union(
   v.literal("bills"),
   v.literal("entertainment"),
   v.literal("health"),
+  v.literal("work"),
   v.literal("salary"),
   v.literal("freelance"),
   v.literal("other"),

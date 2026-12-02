@@ -1,5 +1,12 @@
 import type { LucideIcon } from "lucide-react";
-import { ArrowDownFromLine, CalendarRange, CreditCard, ShoppingBasket, Wallet } from "lucide-react";
+import {
+  ArrowDownFromLine,
+  CalendarRange,
+  CreditCard,
+  HardHat,
+  ShoppingBasket,
+  Wallet,
+} from "lucide-react";
 
 export type QuickActionSheet = "income" | "expense" | "credit";
 
@@ -15,7 +22,7 @@ export type QuickActionItem =
       kind: "sheet";
     }
   | {
-      id: "events" | "purchases";
+      id: "events" | "purchases" | "work";
       label: string;
       shortLabel: string;
       description: string;
@@ -46,6 +53,17 @@ export const QUICK_ACTION_ITEMS: QuickActionItem[] = [
     icon: ArrowDownFromLine,
     bg: "bg-transparent",
     color: "text-expense",
+  },
+  {
+    id: "work",
+    kind: "route",
+    label: "Add Work",
+    shortLabel: "Work",
+    description: "Start date, workers & auto daily charges",
+    icon: HardHat,
+    bg: "bg-transparent",
+    color: "text-slate-700",
+    to: "/home/work",
   },
   {
     id: "credit",
@@ -81,7 +99,7 @@ export const QUICK_ACTION_ITEMS: QuickActionItem[] = [
   },
 ];
 
-/** Home grid keeps the compact 4 shortcuts; Purchases uses its own card below. */
+/** Home grid keeps the compact 4 shortcuts; Work & Purchases open from Quick Add / cards. */
 export const HOME_QUICK_ACTION_ITEMS = QUICK_ACTION_ITEMS.filter(
-  (item) => item.id !== "purchases",
+  (item) => item.id !== "purchases" && item.id !== "work",
 );
