@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from "convex/react";
 import { Plus, Search, SlidersHorizontal } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { api } from "../../convex/_generated/api";
 import type { Id } from "../../convex/_generated/dataModel";
 import {
@@ -26,6 +27,7 @@ type WorkJobRow = WorkJobCardData & {
 export function WorkScreen() {
   const { user } = useAuth();
   const userId = getConvexUserId(user);
+  const [searchParams, setSearchParams] = useSearchParams();
   const jobs = useQuery(api.work.listWithTotals, userId ? { userId } : "skip");
   const syncDailyCharges = useMutation(api.work.syncDailyCharges);
 
@@ -46,6 +48,15 @@ export function WorkScreen() {
     if (!userId) return;
     void syncDailyCharges({ userId }).catch(() => undefined);
   }, [userId, syncDailyCharges]);
+
+  useEffect(() => {
+    if (searchParams.get("new") !== "1") return;
+    setEditJob(null);
+    setEditSheetOpen(true);
+    const next = new URLSearchParams(searchParams);
+    next.delete("new");
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   const filteredJobs = useMemo(() => {
     const rows = (jobs ?? []) as WorkJobRow[];

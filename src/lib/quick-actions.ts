@@ -63,7 +63,7 @@ export const QUICK_ACTION_ITEMS: QuickActionItem[] = [
     icon: HardHat,
     bg: "bg-transparent",
     color: "text-slate-700",
-    to: "/home/work",
+    to: "/home/work?new=1",
   },
   {
     id: "credit",
